@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b3a63">
+<title>English Midterm — Art &amp; Culture · Questions &amp; Answers</title>
+<meta name="description" content="English midterm study page: 40 questions in 5 sections, with a show/hide answers toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14202e; --muted:#5f6b7a; --line:#e2e7ee; --bg:#f5f7fa; --card:#fff;
+  --navy:#1b3a63; --navy-2:#2b5a94; --ok:#1a7f4b; --ok-soft:#e8f6ee; --ok-line:#8ed3ae;
+  --bad:#b3352c; --bad-soft:#fdeeec; --pick:#2b5a94; --pick-soft:#eaf1fa;
+  --shadow:0 1px 2px rgba(20,32,46,.05), 0 6px 20px rgba(20,32,46,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Inter','Segoe UI',Roboto,-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  font-size:16.5px; line-height:1.6; -webkit-text-size-adjust:100%;
+}
+.bar{
+  position:sticky; top:0; z-index:50; background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line);
+}
+.bar-in{
+  max-width:980px; margin:0 auto; padding:10px 18px; display:flex; align-items:center;
+  gap:14px; flex-wrap:wrap;
+}
+.brand{font-weight:700; font-size:15.5px; letter-spacing:-.01em}
+.brand span{color:var(--muted); font-weight:500}
+.bar-actions{margin-left:auto; display:flex; align-items:center; gap:10px}
+.counter{font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums}
+.toggle{
+  display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+  background:var(--navy); color:#fff; border:0; border-radius:10px;
+  padding:9px 15px; font:inherit; font-size:14px; font-weight:600; line-height:1;
+  box-shadow:0 2px 8px rgba(27,58,99,.25); transition:background .15s ease, transform .06s ease;
+}
+.toggle:hover{background:#24497a}
+.toggle:active{transform:translateY(1px)}
+.toggle svg{width:17px; height:17px}
+body.reveal .toggle{background:#4a5b70}
+.tabs{
+  max-width:980px; margin:0 auto; padding:0 18px 9px; display:flex; gap:8px;
+  overflow-x:auto; scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{
+  flex:0 0 auto; text-decoration:none; color:var(--muted); font-size:13px; font-weight:600;
+  border:1px solid var(--line); background:#fff; border-radius:999px; padding:5px 12px;
+  white-space:nowrap;
+}
+.tabs a b{color:var(--navy)}
+.tabs a span{color:#9aa5b4; font-weight:500}
+.tabs a:hover{border-color:#c3cfdd; color:var(--ink)}
+.wrap{max-width:980px; margin:0 auto; padding:22px 18px 90px}
+.hero{
+  background:linear-gradient(135deg,#1b3a63,#31649f); color:#fff; border-radius:18px;
+  padding:30px 28px; box-shadow:0 10px 30px rgba(27,58,99,.22);
+}
+.hero .kicker{font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; opacity:.8; font-weight:600}
+.hero h1{margin:8px 0 6px; font-size:31px; line-height:1.2; letter-spacing:-.02em}
+.hero p{margin:0; font-size:15px; opacity:.9; max-width:62ch}
+.chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:18px}
+.chip{background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3); border-radius:999px; padding:5px 12px; font-size:13px}
+.hint{
+  margin:16px 0 0; background:#fff; border:1px solid var(--line); border-left:4px solid var(--navy-2);
+  border-radius:12px; padding:14px 16px; font-size:14.5px; color:var(--muted); box-shadow:var(--shadow);
+}
+.hint b{color:var(--ink)}
+.sec{margin-top:40px; scroll-margin-top:120px}
+.sec-head{
+  border-top:2px solid var(--navy); padding-top:14px; margin-bottom:6px;
+}
+.sec-num{font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--navy-2)}
+.sec-head h2{margin:3px 0 10px; font-size:25px; letter-spacing:-.02em; line-height:1.25}
+.sec-meta{display:flex; gap:8px; flex-wrap:wrap}
+.pill{background:var(--navy); color:#fff; border-radius:999px; padding:3px 11px; font-size:12.5px; font-weight:600}
+.pill.ghost{background:#fff; color:var(--muted); border:1px solid var(--line); font-weight:500}
+.instr{margin:14px 0 4px; color:var(--muted); font-size:15px}
+.passage{
+  background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px 24px;
+  margin:18px 0 8px; box-shadow:var(--shadow);
+}
+.passage h3{
+  margin:0 0 12px; font-family:Georgia,'Times New Roman',serif; font-size:21px; line-height:1.3;
+}
+.passage p{
+  margin:0 0 12px; font-family:Georgia,'Times New Roman',serif; font-size:16.5px; line-height:1.75;
+  color:#22303f;
+}
+.passage p:last-child{margin-bottom:0}
+.q{
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:16px 18px 14px; margin:12px 0; box-shadow:var(--shadow);
+}
+.q-head{display:flex; gap:12px; align-items:flex-start}
+.q-num{
+  flex:0 0 auto; font-size:12.5px; font-weight:700; color:var(--navy);
+  background:#eef3f9; border-radius:8px; padding:3px 8px; margin-top:2px; font-variant-numeric:tabular-nums;
+}
+.q-text{margin:0; font-size:17px; font-weight:600; line-height:1.5}
+u.idiom{text-decoration-thickness:2px; text-underline-offset:2px; text-decoration-color:#31649f}
+.choices{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:7px}
+.choice{
+  display:flex; gap:11px; align-items:flex-start; padding:9px 12px; border-radius:10px;
+  border:1px solid #edf0f4; background:#fbfcfe; font-size:15.5px; cursor:pointer;
+  transition:background .12s ease, border-color .12s ease;
+}
+.choice:hover{border-color:#d3dce7; background:#f6f9fc}
+.letter{
+  flex:0 0 auto; width:22px; height:22px; border-radius:6px; background:#fff; border:1px solid var(--line);
+  display:grid; place-items:center; font-size:12.5px; font-weight:700; color:var(--muted); text-transform:uppercase;
+}
+.ctext{flex:1 1 auto}
+.mark{flex:0 0 auto; font-weight:700; font-size:14px; line-height:22px}
+.choice.picked{border-color:var(--pick); background:var(--pick-soft)}
+.choice.picked .letter{background:var(--pick); color:#fff; border-color:var(--pick)}
+body.reveal .choice.correct{background:var(--ok-soft); border-color:var(--ok-line)}
+body.reveal .choice.correct .letter{background:var(--ok); color:#fff; border-color:var(--ok)}
+body.reveal .choice.correct .mark::before{content:"\2713"; color:var(--ok)}
+body.reveal .choice.picked:not(.correct){background:var(--bad-soft); border-color:#efb3ac}
+body.reveal .choice.picked:not(.correct) .letter{background:var(--bad); color:#fff; border-color:var(--bad)}
+body.reveal .choice.picked:not(.correct) .mark::before{content:"\2715"; color:var(--bad)}
+.answer{
+  display:none; margin-top:11px; padding-top:10px; border-top:1px dashed #dfe6ee;
+  font-size:14.5px; color:#1d5c3c; align-items:center; gap:8px; flex-wrap:wrap;
+}
+body.reveal .answer{display:flex}
+.badge{
+  display:inline-grid; place-items:center; width:22px; height:22px; border-radius:6px;
+  background:var(--ok); color:#fff; font-size:12.5px; font-weight:700;
+}
+.ans-label{font-weight:700; color:var(--ok)}
+.ans-text{color:#2b4a3a}
+.notes{
+  margin:20px 0 6px; background:#fbf8ee; border:1px solid #eadfbe; border-radius:14px; padding:16px 18px;
+}
+.notes h3{margin:0 0 8px; font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:#8a6d21}
+.notes ul{margin:0; padding-left:20px}
+.notes li{font-size:15px; margin:5px 0; color:#4a432e}
+.notes li b{color:#6d5518}
+footer{
+  max-width:980px; margin:0 auto; padding:26px 18px 50px; color:#8b97a6; font-size:13px;
+  border-top:1px solid var(--line);
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .hero{padding:24px 20px; border-radius:16px}
+  .hero h1{font-size:25px}
+  .sec-head h2{font-size:21px}
+  .wrap{padding:18px 14px 80px}
+  .bar-in{padding:9px 14px; gap:8px}
+  .brand{font-size:14px}
+  .counter{display:none}
+  .tabs{padding:0 14px 8px}
+  .q{padding:14px 14px 12px}
+  .q-text{font-size:16px}
+  .choice{font-size:15px}
+  .passage{padding:18px}
+  .passage p{font-size:16px}
+  .sec{scroll-margin-top:104px}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand">English Midterm <span>· Art &amp; Culture</span></div>
+    <div class="bar-actions">
+      <div class="counter" id="counter">0 / 40 answered</div>
+      <button class="toggle" id="toggle" aria-pressed="false" title="Show or hide the answers">
+        <svg id="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Show answers</span>
+      </button>
+    </div>
+  </div>
+  <nav class="tabs">
+    <a href="#s1"><b>1</b> Reading <span>5</span></a>
+    <a href="#s2"><b>2</b> Grammar <span>8</span></a>
+    <a href="#s3"><b>3</b> Grammar <span>10</span></a>
+    <a href="#s4"><b>4</b> Vocabulary <span>10</span></a>
+    <a href="#s5"><b>5</b> Glossary Terms <span>7</span></a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">Study sheet</div>
+    <h1>English Midterm — Art &amp; Culture</h1>
+    <p>Forty questions across five sections, in the exam's own wording, with every choice. Answers stay hidden until you ask for them.</p>
+    <div class="chips">
+      <span class="chip">5 sections</span>
+      <span class="chip">40 questions</span>
+      <span class="chip">40 points</span>
+    </div>
+  </section>
+
+  <p class="hint"><b>How to use it:</b> tap a choice to mark your pick, then hit <b>Show answers</b> at the top when you're ready. The correct choice turns green with a ✓, and a wrong pick turns red. Hit it again to hide the answers and retry.</p>
+
+<section class="sec" id="s1">
+  <div class="sec-head">
+    <div class="sec-num">Section 1</div>
+    <h2>Reading</h2>
+    <div class="sec-meta"><span class="pill">5 points</span><span class="pill ghost">5 questions</span></div>
+  </div>
+  <p class="instr">Read the following reading text then answer the questions below:</p>
+  <article class="passage">
+    <h3>The Art of Pottery: From Clay to Culture</h3>
+    <p>Pottery is one of the oldest human crafts. It is the art of making objects from clay and then firing them at high temperatures to make them hard and durable. People have been making pottery for thousands of years, and it is found in almost every culture around the world.</p>
+    <p>The process of making pottery begins with choosing the right clay. Different types of clay have different qualities. Some clay is smooth and easy to shape, while other clay is rough and needs more work. The potter must remove air bubbles from the clay by kneading it carefully. If air remains inside the clay, the pot may crack or even explode during firing.</p>
+    <p>After the clay is prepared, the potter shapes it. There are several methods. The most common is called "throwing," where the potter places the clay on a spinning wheel and uses their hands to form a symmetrical shape. Another method is "hand-building," where the potter rolls the clay into long ropes and coils them on top of each other. A third method is "slab building," where the potter flattens the clay into sheets and joins them together.</p>
+    <p>Once the shape is complete, the pot must dry completely. This can take several days or even weeks, depending on the size and thickness of the piece. If the pot dries too quickly, it may crack. After drying, the pot is fired in a kiln at temperatures between 1,000 and 1,300 degrees Celsius. This first firing, called "bisque firing," makes the pot hard but still porous.</p>
+    <p>The final stage is glazing. Glaze is a liquid mixture that is applied to the surface of the pot. When the pot is fired a second time, the glaze melts and forms a smooth, glassy coating. This coating makes the pot waterproof and gives it a decorative finish. Glazes can be transparent, colorful, or textured, and they allow the potter to express their artistic vision.</p>
+    <p>Pottery is not only functional but also artistic. A simple bowl or cup can become a work of art through the potter's skill and creativity. In many cultures, pottery has deep cultural and historical significance. For example, ancient Greek pottery often depicted scenes from mythology, while Chinese pottery is famous for its delicate porcelain. Today, pottery remains a popular art form and a way for people to connect with their cultural heritage.</p>
+  </article>
+  <article class="q" data-n="1">
+    <div class="q-head"><span class="q-num">Q1</span><p class="q-text">What is pottery defined as in the passage?</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">The art of painting on clay</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="b"><span class="letter">b</span><span class="ctext">The art of making objects from clay and firing them</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">The craft of making glass objects</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">The science of building with stone</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">B</span><span class="ans-label">Answer:</span><span class="ans-text">B — The art of making objects from clay and firing them</span></div>
+  </article>
+  <article class="q" data-n="2">
+    <div class="q-head"><span class="q-num">Q2</span><p class="q-text">Why must air bubbles be removed from the clay?</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">To make the pot dry faster</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">To change the color of the clay</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="c"><span class="letter">c</span><span class="ctext">To prevent the pot from cracking or exploding</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">To make the clay softer</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">C</span><span class="ans-label">Answer:</span><span class="ans-text">C — To prevent the pot from cracking or exploding</span></div>
+  </article>
+  <article class="q" data-n="3">
+    <div class="q-head"><span class="q-num">Q3</span><p class="q-text">Which method involves placing clay on a spinning wheel?</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">Hand-building</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">Coiling</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">Slab building</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="d"><span class="letter">d</span><span class="ctext">Throwing</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">D</span><span class="ans-label">Answer:</span><span class="ans-text">D — Throwing</span></div>
+  </article>
+  <article class="q" data-n="4">
+    <div class="q-head"><span class="q-num">Q4</span><p class="q-text">What is the purpose of glazing a pot?</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">To make it dry faster</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">To make it softer and easier to shape</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">To remove air bubbles from the clay</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="d"><span class="letter">d</span><span class="ctext">To make it waterproof and decorative</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">D</span><span class="ans-label">Answer:</span><span class="ans-text">D — To make it waterproof and decorative</span></div>
+  </article>
+  <article class="q" data-n="5">
+    <div class="q-head"><span class="q-num">Q5</span><p class="q-text">Which of the following is NOT mentioned as a method of shaping clay?</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">Hand-building</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="b"><span class="letter">b</span><span class="ctext">Casting</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">Throwing</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">Slab building</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">B</span><span class="ans-label">Answer:</span><span class="ans-text">B — Casting</span></div>
+  </article>
+</section>
+<section class="sec" id="s2">
+  <div class="sec-head">
+    <div class="sec-num">Section 2</div>
+    <h2>Grammar</h2>
+    <div class="sec-meta"><span class="pill">8 points</span><span class="pill ghost">8 questions</span></div>
+  </div>
+  <p class="instr">Choose the correct answer (A, B, C, or D) to complete each sentence.</p>
+  <article class="q" data-n="1">
+    <div class="q-head"><span class="q-num">Q1</span><p class="q-text">The sculpture ________ in the museum last year.</p></div>
+    <ul class="choices">
+      <li class="choice correct" data-l="a"><span class="letter">a</span><span class="ctext">was displayed</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">display</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">displayed</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">displaying</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">A</span><span class="ans-label">Answer:</span><span class="ans-text">A — was displayed</span></div>
+  </article>
+  <article class="q" data-n="2">
+    <div class="q-head"><span class="q-num">Q2</span><p class="q-text">The gallery is very popular, ________ it is always crowded on weekends.</p></div>
+    <ul class="choices">
+      <li class="choice correct" data-l="a"><span class="letter">a</span><span class="ctext">so</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">but</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">or</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">yet</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">A</span><span class="ans-label">Answer:</span><span class="ans-text">A — so</span></div>
+  </article>
+  <article class="q" data-n="3">
+    <div class="q-head"><span class="q-num">Q3</span><p class="q-text">Each of the students ________ required to submit a portfolio at the end of the semester.</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">have been</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="b"><span class="letter">b</span><span class="ctext">is</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">are</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">were</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">B</span><span class="ans-label">Answer:</span><span class="ans-text">B — is</span></div>
+  </article>
+  <article class="q" data-n="4">
+    <div class="q-head"><span class="q-num">Q4</span><p class="q-text">________ the exhibition opened, the artist gave a speech about her creative process.</p></div>
+    <ul class="choices">
+      <li class="choice correct" data-l="a"><span class="letter">a</span><span class="ctext">When</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">Because</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">If</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">Although</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">A</span><span class="ans-label">Answer:</span><span class="ans-text">A — When</span></div>
+  </article>
+  <article class="q" data-n="5">
+    <div class="q-head"><span class="q-num">Q5</span><p class="q-text">The paintings ________ in the 19th century are now worth millions of dollars.</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">were created</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">creating</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="c"><span class="letter">c</span><span class="ctext">created</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">create</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">C</span><span class="ans-label">Answer:</span><span class="ans-text">C — created</span></div>
+  </article>
+  <article class="q" data-n="6">
+    <div class="q-head"><span class="q-num">Q6</span><p class="q-text">The art critic praised the young painter, ________ work showed great originality.</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">who</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">whom</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">which</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="d"><span class="letter">d</span><span class="ctext">whose</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">D</span><span class="ans-label">Answer:</span><span class="ans-text">D — whose</span></div>
+  </article>
+  <article class="q" data-n="7">
+    <div class="q-head"><span class="q-num">Q7</span><p class="q-text">Neither the sculptor nor the painters ________ satisfied with the lighting in the gallery.</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">was</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">is</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="c"><span class="letter">c</span><span class="ctext">were</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">has been</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">C</span><span class="ans-label">Answer:</span><span class="ans-text">C — were</span></div>
+  </article>
+  <article class="q" data-n="8">
+    <div class="q-head"><span class="q-num">Q8</span><p class="q-text">The potter shaped the clay carefully, ________ the vase would not break into pieces.</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">or</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="b"><span class="letter">b</span><span class="ctext">so</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">but</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">for</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">B</span><span class="ans-label">Answer:</span><span class="ans-text">B — so</span></div>
+  </article>
+</section>
+<section class="sec" id="s3">
+  <div class="sec-head">
+    <div class="sec-num">Section 3</div>
+    <h2>Grammar</h2>
+    <div class="sec-meta"><span class="pill">10 points</span><span class="pill ghost">10 questions</span></div>
+  </div>
+  <p class="instr">Read each sentence carefully. Decide whether it is grammatically correct (True) or incorrect (False).</p>
+  <article class="q" data-n="1">
+    <div class="q-head"><span class="q-num">Q1</span><p class="q-text">The artist, a very talented woman, won the competition.</p></div>
+    <ul class="choices">
+      <li class="choice correct" data-l="a"><span class="letter">a</span><span class="ctext">True</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">False</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">A</span><span class="ans-label">Answer:</span><span class="ans-text">A — True</span></div>
+  </article>
+  <article class="q" data-n="2">
+    <div class="q-head"><span class="q-num">Q2</span><p class="q-text">In the studio was painted the famous portrait.</p></div>
+    <ul class="choices">
+      <li class="choice correct" data-l="a"><span class="letter">a</span><span class="ctext">True</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">False</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">A</span><span class="ans-label">Answer:</span><span class="ans-text">A — True</span></div>
+  </article>
+  <article class="q" data-n="3">
+    <div class="q-head"><span class="q-num">Q3</span><p class="q-text">The exhibition visited by thousands of people last month was a great success.</p></div>
+    <ul class="choices">
+      <li class="choice correct" data-l="a"><span class="letter">a</span><span class="ctext">True</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">False</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">A</span><span class="ans-label">Answer:</span><span class="ans-text">A — True</span></div>
+  </article>
+  <article class="q" data-n="4">
+    <div class="q-head"><span class="q-num">Q4</span><p class="q-text">The child drawing a picture of a bird is my nephew.</p></div>
+    <ul class="choices">
+      <li class="choice correct" data-l="a"><span class="letter">a</span><span class="ctext">True</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">False</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">A</span><span class="ans-label">Answer:</span><span class="ans-text">A — True</span></div>
+  </article>
+  <article class="q" data-n="5">
+    <div class="q-head"><span class="q-num">Q5</span><p class="q-text">Him and the other students are working on a group project for art class.</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">True</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="b"><span class="letter">b</span><span class="ctext">False</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">B</span><span class="ans-label">Answer:</span><span class="ans-text">B — False</span></div>
+  </article>
+  <article class="q" data-n="6">
+    <div class="q-head"><span class="q-num">Q6</span><p class="q-text">Each morning, the painters read theirs brushes and prepare their easels.</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">True</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="b"><span class="letter">b</span><span class="ctext">False</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">B</span><span class="ans-label">Answer:</span><span class="ans-text">B — False</span></div>
+  </article>
+  <article class="q" data-n="7">
+    <div class="q-head"><span class="q-num">Q7</span><p class="q-text">The gallery owner told my friend and I about the new exhibition.</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">True</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="b"><span class="letter">b</span><span class="ctext">False</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">B</span><span class="ans-label">Answer:</span><span class="ans-text">B — False</span></div>
+  </article>
+  <article class="q" data-n="8">
+    <div class="q-head"><span class="q-num">Q8</span><p class="q-text">Although the painting was expensive, the collector decided to buy it.</p></div>
+    <ul class="choices">
+      <li class="choice correct" data-l="a"><span class="letter">a</span><span class="ctext">True</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">False</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">A</span><span class="ans-label">Answer:</span><span class="ans-text">A — True</span></div>
+  </article>
+  <article class="q" data-n="9">
+    <div class="q-head"><span class="q-num">Q9</span><p class="q-text">The mosaic was created by a team of artisans who worked on it for two years.</p></div>
+    <ul class="choices">
+      <li class="choice correct" data-l="a"><span class="letter">a</span><span class="ctext">True</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">False</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">A</span><span class="ans-label">Answer:</span><span class="ans-text">A — True</span></div>
+  </article>
+  <article class="q" data-n="10">
+    <div class="q-head"><span class="q-num">Q10</span><p class="q-text">The museum will close at 5 PM, or visitors must leave before 4:45 PM.</p></div>
+    <ul class="choices">
+      <li class="choice correct" data-l="a"><span class="letter">a</span><span class="ctext">True</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">False</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">A</span><span class="ans-label">Answer:</span><span class="ans-text">A — True</span></div>
+  </article>
+  <aside class="notes">
+    <h3>Notes on this section</h3>
+    <ul>
+      <li><b>Q5</b> — "Him and the other students" should be "He and the other students".</li>
+      <li><b>Q6</b> — "read theirs brushes" should be "clean their brushes".</li>
+      <li><b>Q7</b> — "my friend and I" should be "my friend and me".</li>
+      <li><b>Q10</b> — Grammatically fine as written, but "or" makes the meaning illogical in context; "so" fits the intended meaning better.</li>
+    </ul>
+  </aside>
+</section>
+<section class="sec" id="s4">
+  <div class="sec-head">
+    <div class="sec-num">Section 4</div>
+    <h2>Vocabulary</h2>
+    <div class="sec-meta"><span class="pill">10 points</span><span class="pill ghost">10 questions</span></div>
+  </div>
+  <p class="instr">Read these underlined idiomatic expressions and choose the correct meaning.</p>
+  <article class="q" data-n="1">
+    <div class="q-head"><span class="q-num">Q1</span><p class="q-text">What's the matter with you? <u class="idiom">Feeling blue</u>?</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">sad</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">unhappy</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">depressed</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="d"><span class="letter">d</span><span class="ctext">all the above</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">D</span><span class="ans-label">Answer:</span><span class="ans-text">D — all the above</span></div>
+  </article>
+  <article class="q" data-n="2">
+    <div class="q-head"><span class="q-num">Q2</span><p class="q-text">I sent off my application to the company, but heard nothing. Then completely <u class="idiom">out of the blue</u> they sent me a letter.</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">completely expected.</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">beautiful</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="c"><span class="letter">c</span><span class="ctext">completely unexpected.</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">very angry</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">C</span><span class="ans-label">Answer:</span><span class="ans-text">C — completely unexpected.</span></div>
+  </article>
+  <article class="q" data-n="3">
+    <div class="q-head"><span class="q-num">Q3</span><p class="q-text">You can argue till you're <u class="idiom">blue in the face</u>, but I won't change my mind.</p></div>
+    <ul class="choices">
+      <li class="choice correct" data-l="a"><span class="letter">a</span><span class="ctext">To try very hard to convince someone of something without any success.</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">easily convince someone of something with success.</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">To try very hard to convince someone of something with success.</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">easily convince someone of something without success.</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">A</span><span class="ans-label">Answer:</span><span class="ans-text">A — To try very hard to convince someone of something without any success.</span></div>
+  </article>
+  <article class="q" data-n="4">
+    <div class="q-head"><span class="q-num">Q4</span><p class="q-text">I only see him <u class="idiom">once in a blue moon</u>; he rarely comes to our gatherings.</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">Something that happens quickly</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">Something that happens daily</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="c"><span class="letter">c</span><span class="ctext">Something that happens very rarely.</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">Something that usually happens</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">C</span><span class="ans-label">Answer:</span><span class="ans-text">C — Something that happens very rarely.</span></div>
+  </article>
+  <article class="q" data-n="5">
+    <div class="q-head"><span class="q-num">Q5</span><p class="q-text">She's considered <u class="idiom">blue blood</u>, with a lineage traceable to the early kings of Europe.</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">Someone of noble birth.</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="b"><span class="letter">b</span><span class="ctext">Someone of noble or royal birth.</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">Someone of rich family.</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">Someone of royal birth.</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">B</span><span class="ans-label">Answer:</span><span class="ans-text">B — Someone of noble or royal birth.</span></div>
+  </article>
+  <article class="q" data-n="6">
+    <div class="q-head"><span class="q-num">Q6</span><p class="q-text">She's <u class="idiom">true blue</u>, always standing by her friends no matter what.</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">To be faithful.</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="b"><span class="letter">b</span><span class="ctext">To be loyal or faithful.</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">To be loved</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">To be loyal</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">B</span><span class="ans-label">Answer:</span><span class="ans-text">B — To be loyal or faithful.</span></div>
+  </article>
+  <article class="q" data-n="7">
+    <div class="q-head"><span class="q-num">Q7</span><p class="q-text">He's the <u class="idiom">blue-eyed boy</u> of the coach, always getting extra praise.</p></div>
+    <ul class="choices">
+      <li class="choice correct" data-l="a"><span class="letter">a</span><span class="ctext">A person highly regarded by someone and treated with special favor.</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">A person rarely regarded by someone and treated with special favor.</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">A person lowly regarded by someone and treated with special favor.</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">A person highly regarded by someone and treated with bad favor.</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">A</span><span class="ans-label">Answer:</span><span class="ans-text">A — A person highly regarded by someone and treated with special favor.</span></div>
+  </article>
+  <article class="q" data-n="8">
+    <div class="q-head"><span class="q-num">Q8</span><p class="q-text">He threatened to beat the thief <u class="idiom">black and blue</u> if he ever caught him.</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">To beat someone severely, causing them small scratches</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">To beat someone a bit</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">To support someone</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="d"><span class="letter">d</span><span class="ctext">To beat someone severely, causing them to be covered in bruises.</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">D</span><span class="ans-label">Answer:</span><span class="ans-text">D — To beat someone severely, causing them to be covered in bruises.</span></div>
+  </article>
+  <article class="q" data-n="9">
+    <div class="q-head"><span class="q-num">Q9</span><p class="q-text">After losing his job, he spent the evening <u class="idiom">singing the blues</u> with his friends.</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">To explain how you are feeling down</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">To complain about one's problems</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">To express one's sadness</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="d"><span class="letter">d</span><span class="ctext">All the above</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">D</span><span class="ans-label">Answer:</span><span class="ans-text">D — All the above</span></div>
+  </article>
+  <article class="q" data-n="10">
+    <div class="q-head"><span class="q-num">Q10</span><p class="q-text">They went out last night and really <u class="idiom">painted the town red</u> - they didn't come home until 5 a.m</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">educate</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="b"><span class="letter">b</span><span class="ctext">celebrate</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">work</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">clean</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">B</span><span class="ans-label">Answer:</span><span class="ans-text">B — celebrate</span></div>
+  </article>
+  <aside class="notes">
+    <h3>Notes on this section</h3>
+    <ul>
+      <li><b>Q5 &amp; Q6</b> — The options are very close; learn the full meaning, not the letter.</li>
+    </ul>
+  </aside>
+</section>
+<section class="sec" id="s5">
+  <div class="sec-head">
+    <div class="sec-num">Section 5</div>
+    <h2>Glossary Terms</h2>
+    <div class="sec-meta"><span class="pill">7 points</span><span class="pill ghost">7 questions</span></div>
+  </div>
+  <p class="instr">Choose the correct definition for each art term based on the glossary.</p>
+  <article class="q" data-n="1">
+    <div class="q-head"><span class="q-num">Q1</span><p class="q-text">What does "abstract" mean in art?</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">Art that is made only with oil paint</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="b"><span class="letter">b</span><span class="ctext">Art that is not representational or based on external reality</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">Art that is created by machines</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">Art that copies nature exactly</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">B</span><span class="ans-label">Answer:</span><span class="ans-text">B — Art that is not representational or based on external reality</span></div>
+  </article>
+  <article class="q" data-n="2">
+    <div class="q-head"><span class="q-num">Q2</span><p class="q-text">What is a "canvas" in art?</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">A type of paintbrush</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">A frame for a painting</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="c"><span class="letter">c</span><span class="ctext">Cotton or linen woven cloth used as a surface for painting</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">A tool used for sculpting</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">C</span><span class="ans-label">Answer:</span><span class="ans-text">C — Cotton or linen woven cloth used as a surface for painting</span></div>
+  </article>
+  <article class="q" data-n="3">
+    <div class="q-head"><span class="q-num">Q3</span><p class="q-text">What is "action painting"?</p></div>
+    <ul class="choices">
+      <li class="choice correct" data-l="a"><span class="letter">a</span><span class="ctext">A painting created with gestures involving the arm, shoulder, and even legs</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">A painting that is done very quickly</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">A painting created by using only the fingers and wrist</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">A painting that shows people doing actions</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">A</span><span class="ans-label">Answer:</span><span class="ans-text">A — A painting created with gestures involving the arm, shoulder, and even legs</span></div>
+  </article>
+  <article class="q" data-n="4">
+    <div class="q-head"><span class="q-num">Q4</span><p class="q-text">The term "calligraphy" means:</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">A style of architecture using glass</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="b"><span class="letter">b</span><span class="ctext">Decorative handwriting or lettering</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">The art of making pottery</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">A type of sculpture made from marble</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">B</span><span class="ans-label">Answer:</span><span class="ans-text">B — Decorative handwriting or lettering</span></div>
+  </article>
+  <article class="q" data-n="5">
+    <div class="q-head"><span class="q-num">Q5</span><p class="q-text">A person who conceives and gives form to objects used in everyday is</p></div>
+    <ul class="choices">
+      <li class="choice correct" data-l="a"><span class="letter">a</span><span class="ctext">Designer</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">Aesthetic</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">Figure</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">Architecture</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">A</span><span class="ans-label">Answer:</span><span class="ans-text">A — Designer</span></div>
+  </article>
+  <article class="q" data-n="6">
+    <div class="q-head"><span class="q-num">Q6</span><p class="q-text">The method by which information is included or excluded from a photograph, film, or video.</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">Combine</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="b"><span class="letter">b</span><span class="ctext">Dada</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">Calligraphy</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="d"><span class="letter">d</span><span class="ctext">Framing</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">D</span><span class="ans-label">Answer:</span><span class="ans-text">D — Framing</span></div>
+  </article>
+  <article class="q" data-n="7">
+    <div class="q-head"><span class="q-num">Q7</span><p class="q-text">A representation of a human or animal form in a work of art.</p></div>
+    <ul class="choices">
+      <li class="choice" data-l="a"><span class="letter">a</span><span class="ctext">Dada</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice correct" data-l="b"><span class="letter">b</span><span class="ctext">Figure</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="c"><span class="letter">c</span><span class="ctext">Action painting</span><span class="mark" aria-hidden="true"></span></li>
+      <li class="choice" data-l="d"><span class="letter">d</span><span class="ctext">Beat</span><span class="mark" aria-hidden="true"></span></li>
+    </ul>
+    <div class="answer"><span class="badge">B</span><span class="ans-label">Answer:</span><span class="ans-text">B — Figure</span></div>
+  </article>
+</section>
+</main>
+
+<footer>
+  English Midterm · Art &amp; Culture — 5 sections, 40 questions. Questions and choices follow the exam paper; answers follow the answer key.
+</footer>
+<script>
+(function(){
+  var body = document.body;
+  var btn = document.getElementById('toggle');
+  var label = btn.querySelector('span');
+  var icon = document.getElementById('eye');
+  var counter = document.getElementById('counter');
+  var total = document.querySelectorAll('.q').length;
+
+  function setReveal(on){
+    body.classList.toggle('reveal', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    label.textContent = on ? 'Hide answers' : 'Show answers';
+    icon.innerHTML = on
+      ? '<path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.2A9.6 9.6 0 0112 5c5 0 9 4.5 9 7a11 11 0 01-2.4 3.3M6.3 6.9A12 12 0 003 12c0 2.5 4 7 9 7a9.9 9.9 0 004.2-.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+      : '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  }
+  btn.addEventListener('click', function(){ setReveal(!body.classList.contains('reveal')); });
+
+  function updateCounter(){
+    var n = document.querySelectorAll('.q[data-picked="1"]').length;
+    counter.textContent = n + ' / ' + total + ' answered';
+  }
+  document.querySelectorAll('.q').forEach(function(q){
+    q.querySelectorAll('.choice').forEach(function(c){
+      c.addEventListener('click', function(){
+        var was = c.classList.contains('picked');
+        q.querySelectorAll('.choice').forEach(function(o){ o.classList.remove('picked'); });
+        if(!was){ c.classList.add('picked'); q.dataset.picked = '1'; }
+        else { delete q.dataset.picked; }
+        updateCounter();
+      });
+    });
+  });
+  updateCounter();
+})();
+</script>
+</body>
+</html>
