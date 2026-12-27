@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1b3a63">
 <title>English Midterm — Art &amp; Culture · Questions &amp; Answers</title>
-<meta name="description" content="English midterm study page: 40 questions in 5 sections, with a show/hide answers toggle.">
+<meta name="description" content="English midterm study page: answer all 40 questions, submit, and get your score out of 40 with the correct answers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -44,7 +44,41 @@ body{
 .toggle:hover{background:#24497a}
 .toggle:active{transform:translateY(1px)}
 .toggle svg{width:17px; height:17px}
-body.reveal .toggle{background:#4a5b70}
+.toggle.ghost{background:#fff; color:var(--navy); border:1px solid #c3cfdd; box-shadow:none}
+.toggle.ghost:hover{background:#f2f6fb}
+.submit-end{
+  display:block; width:100%; margin:26px 0 0; padding:15px 20px; font:inherit; font-size:16px;
+  font-weight:700; border:0; border-radius:14px; background:var(--navy); color:#fff; cursor:pointer;
+  box-shadow:0 6px 18px rgba(27,58,99,.22); transition:background .15s ease, transform .06s ease;
+}
+.submit-end:hover{background:#24497a}
+.submit-end:active{transform:translateY(1px)}
+.submit-end.ghost{background:#fff; color:var(--navy); border:1px solid #c3cfdd; box-shadow:none}
+.submit-end.ghost:hover{background:#f2f6fb}
+.result{
+  margin:16px 0 0; background:#fff; border:1px solid var(--line); border-left:4px solid var(--navy);
+  border-radius:14px; padding:16px 18px; box-shadow:var(--shadow); scroll-margin-top:130px;
+}
+.result-top{display:flex; gap:18px; align-items:center; flex-wrap:wrap}
+.result-score{font-size:40px; font-weight:700; letter-spacing:-.02em; color:var(--navy); line-height:1; font-variant-numeric:tabular-nums}
+.result-of{font-size:17px; color:var(--muted); font-weight:600; margin-left:5px}
+.result-say{flex:1 1 240px}
+.result-title{font-size:15.5px; font-weight:700}
+.result-sub{font-size:14px; color:var(--muted); margin-top:2px}
+.result-break{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+.result-break span{font-size:12.5px; border:1px solid var(--line); border-radius:999px; padding:4px 11px; color:var(--muted); background:#fbfcfe}
+.result-break span b{color:var(--ink); font-weight:600}
+.toast{
+  position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(10px); z-index:80;
+  background:#b3352c; color:#fff; font-size:14.5px; font-weight:600; line-height:1.4;
+  padding:12px 18px; border-radius:12px; box-shadow:0 10px 26px rgba(20,32,46,.3);
+  max-width:calc(100% - 32px); text-align:center; opacity:0; pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease;
+}
+.toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+.q.missing{border-color:#e3a19a; box-shadow:0 0 0 3px rgba(179,53,44,.13)}
+.q.locked .choice{cursor:default}
+.q.locked .choice:not(.picked):hover{border-color:#edf0f4; background:#fbfcfe}
 .tabs{
   max-width:980px; margin:0 auto; padding:0 18px 9px; display:flex; gap:8px;
   overflow-x:auto; scrollbar-width:none;
@@ -156,8 +190,11 @@ footer{
   .sec-head h2{font-size:21px}
   .wrap{padding:18px 14px 80px}
   .bar-in{padding:9px 14px; gap:8px}
-  .brand{font-size:14px}
-  .counter{display:none}
+  .brand{font-size:13.5px}
+  .brand span{display:none}
+  .counter{display:block; font-size:11.5px}
+  .bar-actions{gap:8px}
+  .toggle{padding:8px 12px; font-size:13px}
   .tabs{padding:0 14px 8px}
   .q{padding:14px 14px 12px}
   .q-text{font-size:16px}
@@ -174,9 +211,9 @@ footer{
     <div class="brand">English Midterm <span>· Art &amp; Culture</span></div>
     <div class="bar-actions">
       <div class="counter" id="counter">0 / 40 answered</div>
-      <button class="toggle" id="toggle" aria-pressed="false" title="Show or hide the answers">
-        <svg id="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-        <span>Show answers</span>
+      <button class="toggle" data-submit title="Submit your answers and get your score">
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="lbl">Submit answers</span>
       </button>
     </div>
   </div>
@@ -193,7 +230,7 @@ footer{
   <section class="hero">
     <div class="kicker">Study sheet</div>
     <h1>English Midterm — Art &amp; Culture</h1>
-    <p>Forty questions across five sections, in the exam's own wording, with every choice. Answers stay hidden until you ask for them.</p>
+    <p>Forty questions across five sections, in the exam's own wording, with every choice. Answer them all, submit, and you get your score out of 40 — only then do the correct answers appear.</p>
     <div class="chips">
       <span class="chip">5 sections</span>
       <span class="chip">40 questions</span>
@@ -201,7 +238,18 @@ footer{
     </div>
   </section>
 
-  <p class="hint"><b>How to use it:</b> tap a choice to mark your pick, then hit <b>Show answers</b> at the top when you're ready. The correct choice turns green with a ✓, and a wrong pick turns red. Hit it again to hide the answers and retry.</p>
+  <p class="hint"><b>How to use it:</b> tap a choice on every question — the counter at the top keeps track. When all 40 are answered, hit <b>Submit answers</b>. You'll get your score out of 40 and the answers appear: the correct choice in green with a ✓, and the one you picked in red if it was wrong. To go again, hit <b>Try again</b>.</p>
+
+  <div class="result" id="result" hidden>
+    <div class="result-top">
+      <div class="result-score"><span id="score">0</span><span class="result-of">/ 40</span></div>
+      <div class="result-say">
+        <div class="result-title">Your score</div>
+        <div class="result-sub" id="result-sub"></div>
+      </div>
+    </div>
+    <div class="result-break" id="breakdown"></div>
+  </div>
 
 <section class="sec" id="s1">
   <div class="sec-head">
@@ -647,46 +695,153 @@ footer{
     <div class="answer"><span class="badge">B</span><span class="ans-label">Answer:</span><span class="ans-text">B — Figure</span></div>
   </article>
 </section>
+  <button class="submit-end" data-submit><span class="lbl">Submit answers</span></button>
 </main>
 
 <footer>
   English Midterm · Art &amp; Culture — 5 sections, 40 questions. Questions and choices follow the exam paper; answers follow the answer key.
 </footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
   var body = document.body;
-  var btn = document.getElementById('toggle');
-  var label = btn.querySelector('span');
-  var icon = document.getElementById('eye');
-  var counter = document.getElementById('counter');
   var total = document.querySelectorAll('.q').length;
+  var counter = document.getElementById('counter');
+  var result = document.getElementById('result');
+  var scoreEl = document.getElementById('score');
+  var resultSub = document.getElementById('result-sub');
+  var breakdown = document.getElementById('breakdown');
+  var toast = document.getElementById('toast');
+  var submitBtns = [].slice.call(document.querySelectorAll('[data-submit]'));
+  var submitted = false;
+  var toastTimer;
 
-  function setReveal(on){
-    body.classList.toggle('reveal', on);
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    label.textContent = on ? 'Hide answers' : 'Show answers';
-    icon.innerHTML = on
-      ? '<path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.2A9.6 9.6 0 0112 5c5 0 9 4.5 9 7a11 11 0 01-2.4 3.3M6.3 6.9A12 12 0 003 12c0 2.5 4 7 9 7a9.9 9.9 0 004.2-.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
-      : '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="currentColor" stroke-width="1.8"/>';
-  }
-  btn.addEventListener('click', function(){ setReveal(!body.classList.contains('reveal')); });
+  var ICON_CHECK = '<path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+  var ICON_REDO = '<path d="M3 12a9 9 0 1015.5-6.3M21 3v6h-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>';
 
-  function updateCounter(){
-    var n = document.querySelectorAll('.q[data-picked="1"]').length;
-    counter.textContent = n + ' / ' + total + ' answered';
+  function answeredCount(){ return document.querySelectorAll('.q[data-picked="1"]').length; }
+
+  function syncButtons(){
+    submitBtns.forEach(function(b){
+      var lbl = b.querySelector('.lbl');
+      if(lbl) lbl.textContent = submitted ? 'Try again' : 'Submit answers';
+      b.classList.toggle('ghost', submitted);
+      var icon = b.querySelector('.btn-icon');
+      if(icon) icon.innerHTML = submitted ? ICON_REDO : ICON_CHECK;
+      b.setAttribute('title', submitted ? 'Clear your answers and start over' : 'Submit your answers and get your score');
+    });
   }
-  document.querySelectorAll('.q').forEach(function(q){
-    q.querySelectorAll('.choice').forEach(function(c){
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 5200);
+  }
+
+  function computeScore(){
+    var score = 0, rows = [];
+    [].slice.call(document.querySelectorAll('section.sec')).forEach(function(sec){
+      var qs = [].slice.call(sec.querySelectorAll('.q'));
+      var got = 0;
+      qs.forEach(function(q){
+        var correct = q.querySelector('.choice.correct');
+        var picked = q.querySelector('.choice.picked');
+        if(correct && picked && correct.getAttribute('data-l') === picked.getAttribute('data-l')) got++;
+      });
+      score += got;
+      var num = sec.querySelector('.sec-num');
+      var h2 = sec.querySelector('h2');
+      rows.push({
+        label: (num ? num.textContent + ' · ' : '') + (h2 ? h2.textContent : ''),
+        got: got,
+        out: qs.length
+      });
+    });
+    return { score: score, rows: rows };
+  }
+
+  function doSubmit(){
+    if(submitted){ resetAll(); return; }
+
+    var all = [].slice.call(document.querySelectorAll('.q'));
+    var missing = all.filter(function(q){ return !q.getAttribute('data-picked'); });
+
+    if(missing.length){
+      all.forEach(function(q){
+        if(q.getAttribute('data-picked')) q.classList.remove('missing');
+        else q.classList.add('missing');
+      });
+      showToast('You still have ' + missing.length + ' question' + (missing.length === 1 ? '' : 's') +
+                ' left. Answer every question, then submit.');
+      missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    submitted = true;
+    body.classList.add('reveal');
+    all.forEach(function(q){ q.classList.add('locked'); q.classList.remove('missing'); });
+
+    var r = computeScore();
+    scoreEl.textContent = r.score;
+    breakdown.innerHTML = '';
+    r.rows.forEach(function(row){
+      var s = document.createElement('span');
+      var b = document.createElement('b');
+      b.textContent = row.label;
+      s.appendChild(b);
+      s.appendChild(document.createTextNode(' — ' + row.got + ' / ' + row.out));
+      breakdown.appendChild(s);
+    });
+    var pct = Math.round(r.score / total * 100);
+    resultSub.textContent = 'You got ' + r.score + ' out of ' + total + ' (' + pct + '%). ' +
+      'Green is the correct answer, and red is the choice you picked where it was wrong.';
+    result.hidden = false;
+    counter.textContent = 'Score ' + r.score + ' / ' + total;
+    syncButtons();
+    toast.classList.remove('on');
+    result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function resetAll(){
+    submitted = false;
+    body.classList.remove('reveal');
+    [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+      q.classList.remove('locked', 'missing');
+      q.removeAttribute('data-picked');
+      [].slice.call(q.querySelectorAll('.choice')).forEach(function(c){ c.classList.remove('picked'); });
+    });
+    result.hidden = true;
+    breakdown.innerHTML = '';
+    scoreEl.textContent = '0';
+    counter.textContent = '0 / ' + total + ' answered';
+    syncButtons();
+    toast.classList.remove('on');
+    document.querySelector('.hero').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  submitBtns.forEach(function(b){ b.addEventListener('click', doSubmit); });
+
+  [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+    [].slice.call(q.querySelectorAll('.choice')).forEach(function(c){
       c.addEventListener('click', function(){
+        if(submitted) return;
         var was = c.classList.contains('picked');
-        q.querySelectorAll('.choice').forEach(function(o){ o.classList.remove('picked'); });
-        if(!was){ c.classList.add('picked'); q.dataset.picked = '1'; }
-        else { delete q.dataset.picked; }
-        updateCounter();
+        [].slice.call(q.querySelectorAll('.choice')).forEach(function(o){ o.classList.remove('picked'); });
+        if(!was){
+          c.classList.add('picked');
+          q.setAttribute('data-picked', '1');
+          q.classList.remove('missing');
+        } else {
+          q.removeAttribute('data-picked');
+        }
+        counter.textContent = answeredCount() + ' / ' + total + ' answered';
       });
     });
   });
-  updateCounter();
+
+  counter.textContent = answeredCount() + ' / ' + total + ' answered';
+  syncButtons();
 })();
 </script>
 </body>
